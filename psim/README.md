@@ -31,7 +31,7 @@ Both the **Physical SIM slot** and the internal **eSIM (eUICC)** share **Modem S
 ssh root@192.168.225.1
 ```
 
-*(Contact me for the SSH password.)*
+*(Contact me for the SSH password psim require hardware modification for more info contact me.)*
 
 ### Step 2: Set Persistent NVRAM, Sysfs MUX & RESTful State
 
