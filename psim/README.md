@@ -1,6 +1,7 @@
 # Physical SIM (pSIM) Configuration Guide — JODU52041
 
-Complete step-by-step instructions to switch all hardware, NVRAM, RESTful, and modem baseband parameters on the **JODU52041** (`NUQ3002_D374`, Qualcomm `OLYMPIC` platform) to **Physical SIM** mode.
+psim require HardWare Leve Modifications so Follow the Following step if you are already modify the HardWare.
+Contact the developer for more info.
 
 ---
 
