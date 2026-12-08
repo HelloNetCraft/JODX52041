@@ -1,6 +1,6 @@
 # JODX52041
 
-Unlock firmware and Physical SIM setup guide for the **JODU52041** (`NUQ3002_D374`) Outdoor Unit.
+Unlock firmware and Physical SIM setup guide for the **JODX52041** (`NUQ3002_D374`) Outdoor Unit.
 
 Flashing the included firmware unlocks the `JODU52041`, removes all `Ji*` management services, and enables root SSH access.
 
