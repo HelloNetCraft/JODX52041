@@ -1,69 +1,67 @@
 # JODX52041
 
-Firmware and Physical SIM setup repository for **JODU52041** (`NUQ3002_D374`).
+Unlock firmware and Physical SIM setup guide for the **JODU52041** (`NUQ3002_D374`) Outdoor Unit.
 
-Flashing the firmware in [`firmware/`](firmware/) unlocks the `JODU52041` and removes all `Ji*` management services automatically.
+Flashing the included firmware unlocks the `JODU52041`, removes all `Ji*` management services, and enables root SSH access.
 
 > [!WARNING]
-> **Flash at your own risk.** Keep uninterrupted PoE power and a wired Ethernet connection throughout flashing. Do not power off or unplug the ODU during the upgrade.
+> **Flash at your own risk.** Keep uninterrupted PoE power and a direct Ethernet connection throughout the upgrade. Do not power off or disconnect the unit while flashing.
 
 ---
 
-## Repository Structure
+## Repository Contents
 
-- [`firmware/`](firmware/) — Contains `52041-downgrade-firmware.img` to unlock the `JODU52041` and remove all `Ji*` management services.
-- [`psim/`](psim/) — Complete guide to switch and verify all hardware, modem, and system parameters for **Physical SIM** operation.
+| Path | Description |
+| :--- | :--- |
+| [`firmware/`](firmware/) | Unlock firmware image (`52041-downgrade-firmware.img`) |
+| [`psim/`](psim/) | Step-by-step Physical SIM (`pSIM`) configuration guide |
+| [`LICENSE`](LICENSE) | MIT License |
 
 ---
 
-## Flash Firmware to Unlock
+## Quick Start
 
-1. Connect your computer to the ODU LAN port (via the PoE injector).
-2. Open a web browser and go to:
-   ```text
-   https://192.168.225.1
-   ```
-   *(If HTTPS shows a certificate warning, accept and continue, or try `http://192.168.225.1`.)*
-3. Log in to the Web UI and navigate to **Administration → Firmware Upgrade**.
-4. Verify the firmware file before flashing (Windows PowerShell):
-   ```powershell
-   Get-FileHash .\firmware\52041-downgrade-firmware.img -Algorithm SHA256
-   ```
-   Expected SHA-256:
-   ```text
-   6423816B9579FBC4027B4D153B2442CEC4F7BDD493AF1FB00BDA824DF7FB9526
-   ```
-5. Select `firmware/52041-downgrade-firmware.img` and start the upgrade.
-6. Wait **3–5 minutes** for the ODU to flash and reboot.
-7. Verify the device is back online:
+### 1. Verify Firmware Checksum
+
+Before flashing, verify the SHA-256 hash of `firmware/52041-downgrade-firmware.img`:
+
+```powershell
+Get-FileHash .\firmware\52041-downgrade-firmware.img -Algorithm SHA256
+```
+
+| Field | Value |
+| :--- | :--- |
+| **File** | `firmware/52041-downgrade-firmware.img` |
+| **Release** | `JODU52041_REL_22_32_00_S` (`022.032.000.0.350515.0`) |
+| **Target SKU** | `JODU52041` / `NUQ3002_D374` (`OLYMPIC`) |
+| **Size** | `66,415,357` bytes (~63.3 MB) |
+| **SHA-256** | `6423816B9579FBC4027B4D153B2442CEC4F7BDD493AF1FB00BDA824DF7FB9526` |
+
+### 2. Flash Firmware to Unlock
+
+1. Connect your PC directly to the ODU LAN port via the PoE injector.
+2. Open **`https://192.168.225.1`** in your browser *(or `http://192.168.225.1`)* and sign in.
+3. Go to **Administration → Firmware Upgrade**.
+4. Upload **`firmware/52041-downgrade-firmware.img`** and wait **3–5 minutes** for the unit to flash and reboot.
+5. Confirm connectivity after reboot:
    ```powershell
    ping 192.168.225.1 -t
    ```
 
-### Firmware Details
+### 3. Access via SSH & Configure Physical SIM
 
-| Property | Value |
-| :--- | :--- |
-| **File** | `firmware/52041-downgrade-firmware.img` |
-| **Build Release** | `JODU52041_REL_22_32_00_S` (`022.032.000.0.350515.0`) |
-| **Platform / SKU** | `OLYMPIC` / `NUQ3002_D374` |
-| **Size** | `66,415,357` bytes (~63.3 MB) |
-| **SHA-256** | `6423816B9579FBC4027B4D153B2442CEC4F7BDD493AF1FB00BDA824DF7FB9526` |
-
----
-
-## SSH Access
-
-After unlocking, SSH is accessed at:
+Once unlocked, connect over SSH:
 
 ```sh
 ssh root@192.168.225.1
 ```
 
-**Contact me for the SSH password.**
+> **Contact me for the SSH password.**
+
+To configure all hardware, NVRAM, and baseband parameters for a **Physical SIM**, follow [`psim/README.md`](psim/README.md).
 
 ---
 
-## Physical SIM Setup
+## License
 
-Once connected over SSH, follow the complete guide in [`psim/README.md`](psim/README.md) to set all NVRAM, GPIO MUX, baseband, and RESTful parameters to **Physical SIM**.
+Documentation and repository structure are licensed under the [MIT License](LICENSE).
