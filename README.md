@@ -13,7 +13,7 @@ Flashing the included firmware unlocks the `JODU52041`, removes all `Ji*` manage
 
 | Path | Description |
 | :--- | :--- |
-| [`firmware/`](firmware/) | Unlock firmware image (`52041-downgrade-firmware.img`) |
+| [`firmware/`](firmware/) | Unlock firmware image (`52041_custom_odu.img`) |
 | [`psim/`](psim/) | Step-by-step Physical SIM (`pSIM`) configuration guide |
 | [`LICENSE`](LICENSE) | MIT License |
 
