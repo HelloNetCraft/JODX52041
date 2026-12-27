@@ -56,7 +56,7 @@ Once unlocked, connect over SSH:
 ssh root@192.168.225.1
 ```
 
-> **Contact me for the SSH password.**
+> **SSH password - Universe00@@**
 
 To configure all hardware, NVRAM, and baseband parameters for a **Physical SIM**, follow [`psim/README.md`](psim/README.md).
 
